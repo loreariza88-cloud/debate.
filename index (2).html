@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Arena del Debate — Grado Quinto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F3F6FB;
+    --panel: #FFFFFF;
+    --ink: #1F2534;
+    --ink-soft: #5B6478;
+    --favor: #1D7A8C;
+    --favor-soft: #E3F3F5;
+    --contra: #E4572E;
+    --contra-soft: #FDEAE3;
+    --gold: #F2A93B;
+    --gold-soft: #FEF3DF;
+    --line: #E1E6F0;
+    --ring-shadow: 0 10px 30px rgba(31,37,52,.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+
+  /* NAV */
+  nav.topnav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,246,251,.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav-inner{
+    max-width:1080px;margin:0 auto;padding:12px 22px;
+    display:flex;align-items:center;gap:10px;overflow-x:auto;
+  }
+  .brand{
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;
+    display:flex;align-items:center;gap:8px;white-space:nowrap;padding-right:8px;
+    border-right:1px solid var(--line);margin-right:4px;
+  }
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block;}
+  .navlinks{display:flex;gap:6px;flex-wrap:nowrap;}
+  .navlinks button{
+    font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:13.5px;
+    background:transparent;border:none;color:var(--ink-soft);
+    padding:8px 12px;border-radius:20px;cursor:pointer;white-space:nowrap;
+    transition:background .15s, color .15s;
+  }
+  .navlinks button:hover{background:var(--favor-soft);color:var(--favor);}
+
+  /* HERO */
+  header.hero{
+    padding:64px 0 46px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--gold-soft);color:#8A5A0B;
+    font-weight:800;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;
+    padding:6px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  h1.title{font-size:44px;line-height:1.08;margin:0 0 16px;max-width:760px;}
+  h1.title .vs{
+    display:inline-block;
+    background:linear-gradient(90deg,var(--favor),var(--contra));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{font-size:17px;color:var(--ink-soft);max-width:600px;margin:0 0 28px;}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:14.5px;
+    padding:13px 22px;border-radius:12px;border:none;cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:translateY(0);}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 18px rgba(31,37,52,.18);}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);}
+
+  .podiums{
+    position:absolute;right:-40px;top:30px;width:340px;height:340px;z-index:1;opacity:.9;
+  }
+
+  /* SECTION GENERIC */
+  section{padding:54px 0;}
+  .section-head{margin-bottom:30px;}
+  .kicker{
+    font-weight:800;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:6px;
+  }
+  h2.h2{font-size:29px;margin:0 0 6px;}
+  .lead{color:var(--ink-soft);max-width:640px;font-size:15.5px;}
+
+  /* QUE ES: split */
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch;}
+  @media(max-width:780px){.split{grid-template-columns:1fr;}}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:26px;box-shadow:var(--ring-shadow);
+  }
+  .versus-card{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;
+  }
+  .versus-side{text-align:center;padding:16px 8px;border-radius:14px;font-weight:800;}
+  .versus-side.favor{background:var(--favor-soft);color:var(--favor);}
+  .versus-side.contra{background:var(--contra-soft);color:var(--contra);}
+  .versus-side small{display:block;font-weight:600;font-size:12px;margin-top:4px;color:var(--ink-soft);}
+  .versus-vs{
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:var(--gold);
+  }
+
+  /* ROLES */
+  .roles-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  @media(max-width:900px){.roles-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.roles-grid{grid-template-columns:1fr;}}
+  .role-card{
+    border-radius:16px;padding:20px 16px;border:1px solid var(--line);background:#fff;
+    display:flex;flex-direction:column;gap:8px;min-height:170px;
+  }
+  .role-card .ic{font-size:26px;}
+  .role-card h3{font-size:15px;margin:0;}
+  .role-card p{font-size:12.8px;color:var(--ink-soft);margin:0;}
+  .role-card.c-favor{border-top:4px solid var(--favor);}
+  .role-card.c-contra{border-top:4px solid var(--contra);}
+  .role-card.c-gold{border-top:4px solid var(--gold);}
+  .role-card.c-neutral{border-top:4px solid #8B93A7;}
+
+  /* FASES stepper */
+  .stepper{display:flex;gap:0;margin-bottom:22px;overflow-x:auto;padding-bottom:6px;}
+  .step-btn{
+    flex:1;min-width:150px;text-align:left;background:transparent;border:none;cursor:pointer;
+    padding:14px 16px 14px 0;position:relative;
+  }
+  .step-btn .num{
+    width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;
+    margin-bottom:8px;transition:all .2s;
+  }
+  .step-btn.active .num{background:var(--ink);color:#fff;}
+  .step-btn .label{font-weight:800;font-size:13.5px;color:var(--ink-soft);}
+  .step-btn.active .label{color:var(--ink);}
+  .step-line{
+    position:absolute;top:29px;left:38px;right:-6px;height:2px;background:var(--line);
+  }
+  .step-btn:last-child .step-line{display:none;}
+  .phase-panel{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--ring-shadow);
+  }
+  .phase-panel h3{margin:0 0 8px;font-size:20px;}
+  .phase-panel .tip{
+    margin-top:14px;background:var(--gold-soft);border-radius:12px;padding:12px 16px;
+    font-size:13.5px;color:#8A5A0B;font-weight:700;
+  }
+
+  /* REGLAS flip cards */
+  .rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:800px){.rules-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.rules-grid{grid-template-columns:1fr;}}
+  .flip-card{perspective:1200px;height:150px;cursor:pointer;}
+  .flip-inner{
+    position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:14px;border:1px solid var(--line);
+  }
+  .flip-front{background:#fff;}
+  .flip-front .ic{font-size:26px;margin-bottom:8px;}
+  .flip-front .t{font-weight:800;font-size:14px;}
+  .flip-back{
+    background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:13px;font-weight:600;
+  }
+
+  /* CONECTORES */
+  .connector-groups{display:flex;flex-direction:column;gap:16px;}
+  .cgroup-label{font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);margin-bottom:8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    background:var(--favor-soft);color:var(--favor);border:1px solid transparent;
+    padding:8px 14px;border-radius:20px;font-weight:700;font-size:13px;cursor:pointer;
+    transition:all .15s;
+  }
+  .chip:hover{background:var(--favor);color:#fff;transform:translateY(-1px);}
+  .chip.used{opacity:.45;}
+
+  /* SIMULADOR */
+  .sim-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--ring-shadow);
+  }
+  .sim-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
+  select{
+    font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:14px;
+    padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    flex:1;min-width:220px;
+  }
+  .side-toggle{display:flex;gap:8px;}
+  .side-btn{
+    flex:1;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+    font-weight:800;font-size:13.5px;cursor:pointer;color:var(--ink-soft);
+  }
+  .side-btn.sel-favor{border-color:var(--favor);background:var(--favor-soft);color:var(--favor);}
+  .side-btn.sel-contra{border-color:var(--contra);background:var(--contra-soft);color:var(--contra);}
+  .statement-box{
+    background:var(--bg);border-left:4px solid var(--gold);padding:14px 18px;border-radius:10px;
+    font-weight:700;font-size:15px;margin-bottom:18px;
+  }
+  textarea{
+    width:100%;min-height:100px;border-radius:12px;border:1.5px solid var(--line);
+    padding:14px;font-family:'Nunito Sans',sans-serif;font-size:14.5px;resize:vertical;color:var(--ink);
+  }
+  textarea:focus{outline:2px solid var(--gold);border-color:transparent;}
+  .sim-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px;}
+  .feedback{
+    margin-top:16px;padding:14px 18px;border-radius:12px;font-weight:700;font-size:14px;display:none;
+  }
+  .feedback.ok{background:var(--favor-soft);color:var(--favor);display:block;}
+  .feedback.warn{background:var(--gold-soft);color:#8A5A0B;display:block;}
+  .checklist{list-style:none;margin:10px 0 0;padding:0;font-size:13px;font-weight:600;}
+  .checklist li{margin-bottom:4px;display:flex;gap:6px;align-items:center;}
+
+  /* QUIZ */
+  .quiz-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--ring-shadow);
+  }
+  .quiz-progress{display:flex;gap:6px;margin-bottom:20px;}
+  .quiz-progress span{flex:1;height:6px;border-radius:4px;background:var(--line);}
+  .quiz-progress span.done{background:var(--gold);}
+  .quiz-q{font-size:17px;font-weight:800;margin-bottom:16px;}
+  .quiz-options{display:flex;flex-direction:column;gap:10px;}
+  .quiz-opt{
+    text-align:left;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+    font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);
+  }
+  .quiz-opt:hover{border-color:var(--favor);}
+  .quiz-opt.correct{background:var(--favor-soft);border-color:var(--favor);color:var(--favor);}
+  .quiz-opt.wrong{background:var(--contra-soft);border-color:var(--contra);color:var(--contra);}
+  .quiz-explain{margin-top:14px;font-size:13.5px;color:var(--ink-soft);background:var(--bg);padding:12px 16px;border-radius:10px;display:none;}
+  .quiz-nav{display:flex;justify-content:flex-end;margin-top:20px;}
+  .quiz-result{text-align:center;padding:20px 0;}
+  .quiz-result .score{font-family:'Baloo 2',sans-serif;font-size:48px;font-weight:800;color:var(--gold);}
+
+  footer{padding:40px 0 60px;color:var(--ink-soft);font-size:13px;text-align:center;}
+  footer strong{color:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="dot"></span>La Arena del Debate</div>
+    <div class="navlinks">
+      <button onclick="go('que-es')">Qué es</button>
+      <button onclick="go('roles')">Roles</button>
+      <button onclick="go('fases')">Fases</button>
+      <button onclick="go('reglas')">Reglas</button>
+      <button onclick="go('conectores')">Conectores</button>
+      <button onclick="go('simulador')">Simulador</button>
+      <button onclick="go('quiz')">Quiz</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">🎙️ Recurso interactivo · Grado Quinto</span>
+    <h1 class="title">Aprende a defender tus ideas en <span class="vs">La Arena del Debate</span></h1>
+    <p class="subtitle">Un debate no es una pelea: es un espacio para escuchar, argumentar y pensar mejor entre todos. Explora cada parte del proceso y practica con tu propio simulador de argumentos.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="go('simulador')">Probar el simulador</button>
+      <button class="btn btn-ghost" onclick="go('que-es')">Empezar desde el inicio</button>
+    </div>
+  </div>
+</header>
+
+<section id="que-es">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Punto de partida</div>
+      <h2 class="h2">¿Qué es un debate?</h2>
+      <p class="lead">Un debate es una conversación con reglas, donde dos posturas diferentes sobre un mismo tema presentan razones para convencer a los demás, siempre con respeto.</p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <p style="margin-top:0;">En un debate escolar, un grupo defiende una idea <strong>a favor</strong> y otro grupo la defiende <strong>en contra</strong>. Nadie grita, nadie interrumpe: cada equipo tiene su turno para hablar y su turno para escuchar.</p>
+        <p>Lo más importante no es "ganar", sino aprender a pensar con argumentos sólidos, escuchar otros puntos de vista y expresar tus ideas con claridad.</p>
+        <p style="margin-bottom:0;"><strong>Ejemplo de tema de debate:</strong> "¿Se debería permitir el uso del celular durante el descanso?"</p>
+      </div>
+      <div class="card versus-card">
+        <div class="versus-side favor">A FAVOR
+          <small>Defiende que la idea es buena o necesaria</small>
+        </div>
+        <div class="versus-vs">VS</div>
+        <div class="versus-side contra">EN CONTRA
+          <small>Defiende que la idea no es buena o necesaria</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Quién es quién</div>
+      <h2 class="h2">Los roles dentro del debate</h2>
+      <p class="lead">Cada participante cumple una función específica para que el debate funcione con orden.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card c-gold">
+        <div class="ic">⚖️</div>
+        <h3>Moderador</h3>
+        <p>Presenta el tema, da la palabra por turnos y cuida que se respeten las reglas.</p>
+      </div>
+      <div class="role-card c-favor">
+        <div class="ic">🗣️</div>
+        <h3>Equipo a favor</h3>
+        <p>Prepara razones y ejemplos para defender la postura positiva del tema.</p>
+      </div>
+      <div class="role-card c-contra">
+        <div class="ic">🗣️</div>
+        <h3>Equipo en contra</h3>
+        <p>Prepara razones y ejemplos para defender la postura contraria del tema.</p>
+      </div>
+      <div class="role-card c-neutral">
+        <div class="ic">⏱️</div>
+        <h3>Cronometrista</h3>
+        <p>Controla el tiempo de cada turno para que todos hablen lo justo.</p>
+      </div>
+      <div class="role-card c-neutral">
+        <div class="ic">👀</div>
+        <h3>Público</h3>
+        <p>Escucha con atención, toma notas y respeta el turno de cada equipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Paso a paso</div>
+      <h2 class="h2">Las 4 fases de un debate</h2>
+      <p class="lead">Haz clic en cada fase para ver qué ocurre y un consejo práctico.</p>
+    </div>
+    <div class="stepper" id="stepper"></div>
+    <div class="phase-panel" id="phasePanel"></div>
+  </div>
+</section>
+
+<section id="reglas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Para un debate sano</div>
+      <h2 class="h2">5 reglas de oro</h2>
+      <p class="lead">Toca cada tarjeta para descubrir por qué es importante.</p>
+    </div>
+    <div class="rules-grid" id="rulesGrid"></div>
+  </div>
+</section>
+
+<section id="conectores">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Caja de herramientas</div>
+      <h2 class="h2">Banco de conectores</h2>
+      <p class="lead">Frases útiles para armar tus argumentos. Haz clic en una y se copiará para que la uses en el simulador.</p>
+    </div>
+    <div class="card">
+      <div class="connector-groups" id="connectorGroups"></div>
+    </div>
+  </div>
+</section>
+
+<section id="simulador">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Practica ahora</div>
+      <h2 class="h2">Simulador de argumentos</h2>
+      <p class="lead">Elige un tema, escoge tu postura y construye tu argumento usando los conectores.</p>
+    </div>
+    <div class="sim-card">
+      <div class="sim-row">
+        <select id="topicSelect"></select>
+        <div class="side-toggle">
+          <button class="side-btn" id="btnFavor" onclick="setSide('favor')">A favor</button>
+          <button class="side-btn" id="btnContra" onclick="setSide('contra')">En contra</button>
+        </div>
+      </div>
+      <div class="statement-box" id="statementBox">Elige un tema y una postura para comenzar.</div>
+      <textarea id="argInput" placeholder="Escribe aquí tu argumento. Ejemplo: Considero que... porque... Por ejemplo..."></textarea>
+      <div class="sim-actions">
+        <button class="btn btn-ghost" onclick="clearArg()">Borrar</button>
+        <button class="btn btn-primary" onclick="checkArg()">Revisar mi argumento</button>
+      </div>
+      <div class="feedback" id="argFeedback"></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Pon a prueba lo aprendido</div>
+      <h2 class="h2">Quiz relámpago</h2>
+      <p class="lead">5 preguntas para repasar lo que aprendiste sobre el debate.</p>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Hecho para trabajar en clase o en casa · <strong>Guía docente:</strong> úsalo como apoyo antes de organizar un debate real en el salón.
+  </div>
+</footer>
+
+<script>
+function go(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+
+/* ---------- FASES ---------- */
+const phases = [
+  {
+    label:"Apertura",
+    title:"1. Apertura",
+    desc:"El moderador presenta el tema y las reglas. Cada equipo hace una breve presentación de su postura, sin entrar aún en muchos detalles.",
+    tip:"Consejo: presenta tu postura en una sola frase clara, como un titular de noticia."
+  },
+  {
+    label:"Argumentación",
+    title:"2. Argumentación",
+    desc:"Cada equipo expone sus razones principales, con ejemplos y datos que apoyen su postura. Es el momento de convencer con ideas, no con volumen de voz.",
+    tip:"Consejo: usa la fórmula idea + razón + ejemplo para que tu argumento sea completo."
+  },
+  {
+    label:"Refutación",
+    title:"3. Refutación",
+    desc:"Cada equipo responde a los argumentos del otro equipo, explicando por qué no está de acuerdo, siempre con respeto y buenos argumentos.",
+    tip:"Consejo: repite brevemente la idea contraria antes de responderla, así demuestras que escuchaste."
+  },
+  {
+    label:"Conclusión",
+    title:"4. Conclusión",
+    desc:"Cada equipo resume su mejor argumento en pocas frases. No se presentan ideas nuevas, solo se refuerza lo ya dicho.",
+    tip:"Consejo: cierra con una frase memorable que resuma tu postura."
+  }
+];
+let currentPhase = 0;
+function renderStepper(){
+  const stepper = document.getElementById('stepper');
+  stepper.innerHTML = phases.map((p,i)=>`
+    <button class="step-btn ${i===currentPhase?'active':''}" onclick="selectPhase(${i})">
+      <div class="num">${i+1}</div>
+      <div class="label">${p.label}</div>
+      <div class="step-line"></div>
+    </button>
+  `).join('');
+  const panel = document.getElementById('phasePanel');
+  const p = phases[currentPhase];
+  panel.innerHTML = `<h3>${p.title}</h3><p style="margin:0;color:var(--ink-soft);">${p.desc}</p><div class="tip">💡 ${p.tip}</div>`;
+}
+function selectPhase(i){ currentPhase = i; renderStepper(); }
+
+/* ---------- REGLAS ---------- */
+const rules = [
+  {ic:"👂", t:"Escucha antes de hablar", back:"Si no escuchas al otro equipo, no podrás responder con buenos argumentos."},
+  {ic:"✋", t:"Respeta tu turno", back:"Hablar sin que te den la palabra rompe el orden y falta al respeto al moderador."},
+  {ic:"🧠", t:"Argumenta con razones", back:"Un buen debate se gana con ideas, ejemplos y datos, no con gritos ni burlas."},
+  {ic:"🎯", t:"Ataca las ideas, no a las personas", back:"Puedes decir 'no estoy de acuerdo con esa idea porque...', nunca insultar a un compañero."},
+  {ic:"📚", t:"Usa datos y ejemplos", back:"Los argumentos son más convincentes cuando se apoyan en hechos reales, no solo en opiniones."},
+  {ic:"🙂", t:"Mantén la calma", back:"Perder la calma no fortalece tu argumento; una voz tranquila se escucha mejor y convence más."}
+];
+function renderRules(){
+  document.getElementById('rulesGrid').innerHTML = rules.map((r,i)=>`
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="ic">${r.ic}</div>
+          <div class="t">${r.t}</div>
+        </div>
+        <div class="flip-face flip-back">${r.back}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ---------- CONECTORES ---------- */
+const connectorGroups = [
+  {label:"Para abrir tu idea", items:["Considero que","En mi opinión","Desde mi punto de vista"]},
+  {label:"Para dar una razón", items:["porque","ya que","esto se debe a que"]},
+  {label:"Para agregar otra idea", items:["además","también","por otro lado"]},
+  {label:"Para dar un ejemplo", items:["por ejemplo","como se puede ver en"]},
+  {label:"Para responder al otro equipo", items:["sin embargo","aunque algunos piensan que","a pesar de que"]},
+  {label:"Para concluir", items:["en conclusión","por lo tanto","finalmente"]}
+];
+function renderConnectors(){
+  document.getElementById('connectorGroups').innerHTML = connectorGroups.map(g=>`
+    <div>
+      <div class="cgroup-label">${g.label}</div>
+      <div class="chips">
+        ${g.items.map(c=>`<span class="chip" onclick="insertConnector('${c.replace(/'/g,"\\'")}')">${c}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+function insertConnector(text){
+  const ta = document.getElementById('argInput');
+  const sep = ta.value.length && !ta.value.endsWith(' ') ? ' ' : '';
+  ta.value += sep + text + ' ';
+  ta.focus();
+  go('simulador');
+}
+
+/* ---------- SIMULADOR ---------- */
+const topics = [
+  {t:"¿El recreo debería durar una hora en vez de treinta minutos?"},
+  {t:"¿Es mejor tener un perro que un gato como mascota?"},
+  {t:"¿Se debería permitir el uso del celular durante el descanso?"},
+  {t:"¿Es mejor leer el libro o ver la película basada en él?"},
+  {t:"¿Los uniformes escolares deberían desaparecer?"},
+  {t:"¿Se debería tener clases de cocina en el colegio?"}
+];
+let currentSide = null;
+function renderTopics(){
+  document.getElementById('topicSelect').innerHTML = topics.map((t,i)=>`<option value="${i}">${t.t}</option>`).join('');
+  document.getElementById('topicSelect').onchange = updateStatement;
+  updateStatement();
+}
+function setSide(side){
+  currentSide = side;
+  document.getElementById('btnFavor').className = 'side-btn' + (side==='favor' ? ' sel-favor' : '');
+  document.getElementById('btnContra').className = 'side-btn' + (side==='contra' ? ' sel-contra' : '');
+  updateStatement();
+}
+function updateStatement(){
+  const idx = document.getElementById('topicSelect').value || 0;
+  const topic = topics[idx].t;
+  const box = document.getElementById('statementBox');
+  if(!currentSide){
+    box.textContent = `Tema: ${topic} — elige tu postura arriba.`;
+  } else {
+    box.textContent = `Tu postura (${currentSide === 'favor' ? 'A FAVOR' : 'EN CONTRA'}): "${topic}"`;
+  }
+}
+function clearArg(){
+  document.getElementById('argInput').value = '';
+  document.getElementById('argFeedback').className = 'feedback';
+  document.getElementById('argFeedback').innerHTML = '';
+}
+function checkArg(){
+  const text = document.getElementById('argInput').value.trim();
+  const fb = document.getElementById('argFeedback');
+  const words = text.split(/\s+/).filter(Boolean);
+  const allConnectors = connectorGroups.flatMap(g=>g.items);
+  const hasConnector = allConnectors.some(c => text.toLowerCase().includes(c.toLowerCase()));
+  const longEnough = words.length >= 12;
+  const hasSide = !!currentSide;
+
+  const items = [
+    {ok:hasSide, label:"Elegiste una postura (a favor o en contra)"},
+    {ok:longEnough, label:"Tu argumento tiene al menos 12 palabras"},
+    {ok:hasConnector, label:"Usaste al menos un conector del banco de frases"}
+  ];
+  const passed = items.every(i=>i.ok);
+
+  fb.className = 'feedback ' + (passed ? 'ok' : 'warn');
+  fb.innerHTML = (passed
+    ? '🏆 ¡Muy buen argumento! Cumple con lo esencial de un buen argumento de debate.'
+    : '✏️ Vas por buen camino, pero revisa lo siguiente:') +
+    '<ul class="checklist">' + items.map(i=>`<li>${i.ok ? '✅' : '⬜'} ${i.label}</li>`).join('') + '</ul>';
+}
+
+/* ---------- QUIZ ---------- */
+const quiz = [
+  {
+    q:"¿Cuál es el objetivo principal de un debate escolar?",
+    opts:["Gritar más fuerte que el otro equipo","Pensar mejor, argumentar y escuchar otros puntos de vista","Ganar a toda costa, sin importar cómo","Hablar todo el tiempo sin dejar hablar al otro equipo"],
+    correct:1,
+    explain:"Un debate busca desarrollar el pensamiento crítico y la capacidad de argumentar con respeto, no simplemente 'ganar'."
+  },
+  {
+    q:"¿Quién se encarga de dar la palabra por turnos y cuidar las reglas?",
+    opts:["El público","El cronometrista","El moderador","El equipo en contra"],
+    correct:2,
+    explain:"El moderador organiza el debate, presenta el tema y asegura que se respeten los turnos y las reglas."
+  },
+  {
+    q:"¿En qué fase del debate cada equipo responde a los argumentos del otro equipo?",
+    opts:["Apertura","Argumentación","Refutación","Conclusión"],
+    correct:2,
+    explain:"La refutación es el momento en que cada equipo responde y contraargumenta las ideas del equipo contrario."
+  },
+  {
+    q:"¿Cuál de estas frases es un ejemplo correcto de conector para dar una razón?",
+    opts:["Por otro lado","Ya que","Finalmente","¿Cierto?"],
+    correct:1,
+    explain:"'Ya que' se usa para introducir la razón de un argumento, por ejemplo: 'Ya que ayuda a concentrarse mejor'."
+  },
+  {
+    q:"Si no estás de acuerdo con la idea de un compañero, ¿qué deberías hacer?",
+    opts:["Interrumpirlo para corregirlo de inmediato","Decirle que está equivocado sin explicar por qué","Esperar tu turno y explicar tu razón con respeto","Ignorarlo y cambiar de tema"],
+    correct:2,
+    explain:"En un debate se responde con argumentos y respeto, esperando el turno correspondiente para hablar."
+  }
+];
+let qIndex = 0, qScore = 0, answered = false;
+
+function renderQuiz(){
+  const card = document.getElementById('quizCard');
+  if(qIndex >= quiz.length){
+    let msg = "¡Sigue practicando!";
+    if(qScore === quiz.length) msg = "¡Perfecto! Eres un experto del debate. 🏅";
+    else if(qScore >= quiz.length - 1) msg = "¡Muy bien hecho! Casi perfecto. 🎉";
+    else if(qScore >= quiz.length/2) msg = "¡Buen trabajo! Repasa un poco más. 👍";
+    card.innerHTML = `
+      <div class="quiz-result">
+        <div class="score">${qScore}/${quiz.length}</div>
+        <p style="font-weight:800;font-size:16px;">${msg}</p>
+        <button class="btn btn-primary" onclick="restartQuiz()">Intentar de nuevo</button>
+      </div>`;
+    return;
+  }
+  const item = quiz[qIndex];
+  answered = false;
+  card.innerHTML = `
+    <div class="quiz-progress">${quiz.map((_,i)=>`<span class="${i<qIndex?'done':''}"></span>`).join('')}</div>
+    <div class="quiz-q">Pregunta ${qIndex+1} de ${quiz.length}: ${item.q}</div>
+    <div class="quiz-options" id="quizOpts">
+      ${item.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-explain" id="quizExplain">${item.explain}</div>
+    <div class="quiz-nav"><button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="nextQuiz()">Siguiente</button></div>
+  `;
+}
+function answerQuiz(i){
+  if(answered) return;
+  answered = true;
+  const item = quiz[qIndex];
+  const opts = document.querySelectorAll('#quizOpts .quiz-opt');
+  opts.forEach((btn,idx)=>{
+    if(idx === item.correct) btn.classList.add('correct');
+    if(idx === i && i !== item.correct) btn.classList.add('wrong');
+  });
+  if(i === item.correct) qScore++;
+  document.getElementById('quizExplain').style.display = 'block';
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+function nextQuiz(){ qIndex++; renderQuiz(); }
+function restartQuiz(){ qIndex = 0; qScore = 0; renderQuiz(); }
+
+/* ---------- INIT ---------- */
+renderStepper();
+renderRules();
+renderConnectors();
+renderTopics();
+renderQuiz();
+</script>
+</body>
+</html>
